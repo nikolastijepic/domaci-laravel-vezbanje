@@ -18,17 +18,13 @@ class OceneController extends Controller
     }
     public function dodajOcenu(Request $request)
     {
-        $request->validate([
-            'predmet' => 'required|string',
+        $validated = $request->validate([
+            'predmet' => 'required|string|min:3|max:100',
             'ocena' => 'required|integer|min:1|max:5',
-            'profesor' => 'required|string'
+            'profesor' => 'required|string|min:3|max:100',
         ]);
 
-        Ocena::create([
-            'predmet' => $request->predmet,
-            'ocena' => $request->ocena,
-            'profesor' => $request->profesor
-        ]);
+        Ocena::create($validated);
 
         return redirect('/ocene');
     }
